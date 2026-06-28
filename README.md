@@ -6,10 +6,20 @@ Lo script usa il framework `build.func` di Community Scripts per creare il conta
 
 ## Installazione
 
-Esegui questo comando dalla shell del nodo Proxmox VE:
+Esegui questo comando dalla shell del nodo Proxmox VE quando `beamng.sh` è presente sul branch `main` del repository GitHub:
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/VenomDrake/beamng.drive-server-autoscript/main/beamng.sh)"
+```
+
+Se il comando restituisce `curl: (22) ... 404`, significa che il file non è ancora stato pubblicato su quel branch GitHub. In quel caso usa il branch in cui hai pubblicato questa modifica, oppure esegui lo script da una copia locale del repository:
+
+```bash
+# Esempio: sostituisci <branch> con il nome del branch pubblicato
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/VenomDrake/beamng.drive-server-autoscript/<branch>/beamng.sh)"
+
+# In alternativa, da una checkout locale del repository
+bash beamng.sh
 ```
 
 ## Requisiti
