@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/build.func)
-set -Eeuo pipefail
+set -Eeo pipefail
 
 APP="BeamNG.drive BeamMP"
 var_tags="${var_tags:-game;beamng;beammp;server}"

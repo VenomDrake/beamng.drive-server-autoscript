@@ -12,13 +12,22 @@ Esegui questo comando dalla shell del nodo Proxmox VE quando `beamng.sh` è pres
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/VenomDrake/beamng.drive-server-autoscript/main/beamng.sh)"
 ```
 
-Se il comando restituisce `curl: (22) ... 404`, significa che il file non è ancora stato pubblicato su quel branch GitHub. In quel caso usa il branch in cui hai pubblicato questa modifica, oppure esegui lo script da una copia locale del repository:
+Se il comando restituisce `curl: (22) ... 404`, controlla prima se il repository GitHub è privato: GitHub risponde con `404` anche quando il file esiste ma `raw.githubusercontent.com` non è accessibile senza autenticazione. Le opzioni sono:
+
+1. Rendere pubblico il repository e riprovare il comando `raw.githubusercontent.com`.
+2. Lasciare il repository privato e usare un token GitHub con permesso di lettura sul repository:
 
 ```bash
-# Esempio: sostituisci <branch> con il nome del branch pubblicato
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/VenomDrake/beamng.drive-server-autoscript/<branch>/beamng.sh)"
+export GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
+bash -c "$(curl -fsSL \
+  -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+  -H "Accept: application/vnd.github.raw" \
+  "https://api.github.com/repos/VenomDrake/beamng.drive-server-autoscript/contents/beamng.sh?ref=main")"
+```
 
-# In alternativa, da una checkout locale del repository
+3. Eseguire lo script da una checkout locale del repository:
+
+```bash
 bash beamng.sh
 ```
 
