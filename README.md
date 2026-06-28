@@ -1,0 +1,1 @@
+# beamng.drive-server-autoscript
